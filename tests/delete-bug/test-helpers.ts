@@ -23,17 +23,15 @@ export async function createBug(page: Page, title: string) {
   });
   await createBugModal.submit();
 
-  // wait for the table to contain the title
-  const row = page.locator('table[aria-label="Bugs"] >> text=' + title).first();
-  await row.waitFor({ state: 'visible', timeout: 5000 });
+  await boardPage.waitForBugByTitle(title);
 }
 
 export async function deleteBugIfExists(page: Page, title: string) {
   const boardPage = new BoardPage(page);
   const editBugModal = new EditBugModal(page);
 
-  const locator = page.locator('table[aria-label="Bugs"] >> text=' + title);
-  const count = await locator.count();
+  const bugRow = boardPage.getBugRowByTitle(title);
+  const count = await bugRow.count();
   if (count === 0) return;
 
   // click row to open edit modal
@@ -41,10 +39,5 @@ export async function deleteBugIfExists(page: Page, title: string) {
   await expect(editBugModal.dialog).toBeVisible();
   await editBugModal.delete();
 
-  // wait until bug is gone
-  await expect(locator).toHaveCount(0);
-}
-
-async function expectGone(locator: any) {
-  await locator.waitFor({ state: 'detached', timeout: 5000 }).catch(() => { });
+  await boardPage.waitForBugToDisappear(title);
 }

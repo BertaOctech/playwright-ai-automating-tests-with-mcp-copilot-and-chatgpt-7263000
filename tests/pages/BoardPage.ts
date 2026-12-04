@@ -6,6 +6,7 @@ export class BoardPage {
   readonly searchInput: Locator;
   readonly clearSearchButton: Locator;
   readonly bugsTable: Locator;
+  readonly logoutButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -13,10 +14,15 @@ export class BoardPage {
     this.searchInput = page.getByRole('search', { name: 'Search bugs by title' });
     this.clearSearchButton = page.getByRole('button', { name: 'Clear search' });
     this.bugsTable = page.locator('table[aria-label="Bugs"]');
+    this.logoutButton = page.getByRole('button', { name: 'Logout' });
   }
 
   async goto() {
     await this.page.goto('/board');
+  }
+
+  async reload() {
+    await this.page.reload();
   }
 
   async clickNewBugButton() {
@@ -31,20 +37,27 @@ export class BoardPage {
     await this.clearSearchButton.click();
   }
 
-  async getBugRowByTitle(title: string): Promise<Locator> {
-    return this.page.locator('table[aria-label="Bugs"] tbody tr', { hasText: title }).first();
+  getBugRowByTitle(title: string): Locator {
+    return this.bugsTable.locator('tbody tr', { hasText: title }).first();
   }
 
   async clickBugByTitle(title: string) {
-    const row = await this.getBugRowByTitle(title);
-    await row.click();
+    await this.getBugRowByTitle(title).click();
   }
 
-  async getBugCellByTitle(title: string): Promise<Locator> {
+  getBugCellByTitle(title: string): Locator {
     return this.page.getByRole('cell', { name: title, exact: true });
   }
 
-  async getNoResultsMessage(): Promise<Locator> {
+  getNoResultsMessage(): Locator {
     return this.page.getByRole('cell', { name: 'No bugs matched.', exact: true });
+  }
+
+  async waitForBugByTitle(title: string) {
+    await this.getBugRowByTitle(title).waitFor({ state: 'visible', timeout: 5000 });
+  }
+
+  async waitForBugToDisappear(title: string) {
+    await this.getBugRowByTitle(title).waitFor({ state: 'detached', timeout: 5000 });
   }
 }

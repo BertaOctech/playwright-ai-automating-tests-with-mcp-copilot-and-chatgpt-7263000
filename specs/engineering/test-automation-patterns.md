@@ -1,12 +1,14 @@
 # Test Automation Patterns
 
-This document establishes **core patterns** for writing maintainable, reliable Playwright tests for BuggyBoard. All new and refactored tests must follow these conventions.
+This document is the **authoritative project-wide context** for maintainable, reliable Playwright test automation. All new and refactored Playwright tests must follow these conventions.
 
 ## Page Object Model (POM)
 
 We use the **Page Object Model** pattern to encapsulate page structure and behavior, making tests readable, maintainable, and robust.
 
 **Guiding principle:** Tests should express *what* users do (business logic), not *how* the browser does it. Page objects handle the *how*.
+
+**Core rule:** Create a separate page object class for each distinct page or view in the app. Put every page object class in its own file under `tests/pages/`. Tests must use these page objects for page interactions instead of accumulating long, raw `page` call chains. This follows Playwright's [Page Object Model](https://playwright.dev/docs/pom): represent parts of the application with reusable higher-level APIs that keep selectors and interactions together.
 
 ### Why Page Objects?
 
@@ -199,8 +201,3 @@ export class CreateBugModal {
 - [Playwright Page Object Model](https://playwright.dev/docs/pom)
 - [Playwright Best Practices](https://playwright.dev/docs/best-practices)
 - [Playwright Locators](https://playwright.dev/docs/locators)
-
----
-
-**Last updated:** May 2026  
-**Maintained by:** Engineering team

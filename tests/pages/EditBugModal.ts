@@ -15,6 +15,7 @@ export class EditBugModal {
 
   async delete() {
     await this.deleteButton.click();
+    await this.page.waitForSelector('[role="dialog"]', { state: 'hidden' });
   }
 
   async cancel() {
