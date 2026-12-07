@@ -46,11 +46,11 @@ export class BoardPage {
   }
 
   getBugCellByTitle(title: string): Locator {
-    return this.page.getByRole('cell', { name: title, exact: true });
+    return this.bugsTable.getByRole('cell', { name: title, exact: true }).first();
   }
 
   getNoResultsMessage(): Locator {
-    return this.page.getByRole('cell', { name: 'No bugs matched.', exact: true });
+    return this.bugsTable.getByRole('cell', { name: 'No bugs matched.', exact: true });
   }
 
   async waitForBugByTitle(title: string) {

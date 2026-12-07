@@ -27,7 +27,6 @@ test.describe('Delete Bug - cancel retains bug', () => {
     await editBugModal.cancel();
 
     // Assert
-    const titleLocator = page.locator('table[aria-label="Bugs"] >> text=' + title);
-    await expect(titleLocator).toHaveCount(1);
+    await expect(boardPage.getBugRowByTitle(title)).toHaveCount(1);
   });
 });

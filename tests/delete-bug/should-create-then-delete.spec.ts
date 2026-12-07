@@ -27,7 +27,6 @@ test.describe('Delete Bug - create then delete', () => {
     await editBugModal.delete();
 
     // Assert
-    const titleLocator = page.locator('table[aria-label="Bugs"] >> text=' + title);
-    await expect(titleLocator).toHaveCount(0);
+    await expect(boardPage.getBugRowByTitle(title)).toHaveCount(0);
   });
 });

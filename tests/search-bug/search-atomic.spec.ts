@@ -21,6 +21,7 @@ test.describe('Search Bug', () => {
   test.beforeEach(async ({ page, request }) => {
     // Arrange - Login via UI
     const loginPage = new LoginPage(page);
+    const boardPage = new BoardPage(page);
     await loginPage.goto();
     await loginPage.login('buggy', '1970beetle');
 
@@ -33,7 +34,7 @@ test.describe('Search Bug', () => {
     }
 
     // Reload so the board reflects the newly created bugs
-    await page.reload();
+    await boardPage.reload();
   });
 
   test.afterEach(async ({ request }) => {
