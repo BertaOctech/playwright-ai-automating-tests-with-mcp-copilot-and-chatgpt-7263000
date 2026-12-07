@@ -35,6 +35,11 @@ export class BoardPage {
     return this.page.locator('table[aria-label="Bugs"] tbody tr', { hasText: title }).first();
   }
 
+  async getBugIdByTitle(title: string): Promise<string> {
+    const row = await this.getBugRowByTitle(title);
+    return (await row.locator('td').first().innerText()).trim();
+  }
+
   async clickBugByTitle(title: string) {
     const row = await this.getBugRowByTitle(title);
     await row.click();
