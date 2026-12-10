@@ -18,6 +18,7 @@ backend/data
 playwright-report/
 test-results/
 playwright-screenshots/
+playwright-videos/
 
 # Playwright
 /playwright-report/
