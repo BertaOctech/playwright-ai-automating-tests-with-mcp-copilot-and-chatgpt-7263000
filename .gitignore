@@ -17,6 +17,8 @@ backend/data
 # Playwright
 playwright-report/
 test-results/
+playwright-screenshots/
+playwright-videos/
 
 # Playwright
 /playwright-report/
